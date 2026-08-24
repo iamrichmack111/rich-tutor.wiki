@@ -76,3 +76,26 @@ The endpoint is used by:
 4. Public post-deployment verification.
 
 This creates multiple layers of deployment verification.
+
+---
+
+## Rendered Architecture Diagrams
+
+### Production Architecture
+
+![Production Architecture](diagrams/system-architecture.svg)
+
+### Learning Engine
+
+![Learning Engine](diagrams/learning-engine.svg)
+
+### Account and Family Architecture
+
+![Account Model](diagrams/account-model.svg)
+
+### CI/CD Pipeline
+
+![CI/CD Pipeline](diagrams/cicd.svg)
+
+The D2 source files for each diagram are stored beside the rendered SVGs so
+the architecture remains editable and version-controlled.

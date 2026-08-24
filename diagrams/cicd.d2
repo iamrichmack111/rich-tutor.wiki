@@ -1,11 +1,11 @@
 direction: right
 
 developer: {
-  label: "MacBook\nDevelopment"
+  label: "MacBook"
   shape: person
 }
 
-git: {
+push: {
   label: "git push"
 }
 
@@ -14,18 +14,18 @@ github: {
 }
 
 validate: {
-  label: "Validate\nPython"
+  label: "Validate"
 }
 
-secrets: {
+scan: {
   label: "Secret Scan"
 }
 
-docker: {
+build: {
   label: "Docker Build"
 }
 
-ssh: {
+sync: {
   label: "SSH + rsync"
 }
 
@@ -33,20 +33,20 @@ deploy: {
   label: "richdeploy tutor"
 }
 
-health1: {
-  label: "Local Health\n:5085/health"
+container: {
+  label: "Production\nContainer"
 }
 
-health2: {
-  label: "Public Health\ntutor.richmackos.com"
+localhealth: {
+  label: ":5085/health"
 }
 
-production: {
-  label: "Production"
-  shape: cloud
+publichealth: {
+  label: "HTTPS Public\nHealth Check"
 }
 
-developer -> git -> github -> validate -> secrets -> docker -> ssh -> deploy
-deploy -> health1
-health1 -> production
-production -> health2
+developer -> push -> github
+github -> validate -> scan -> build -> sync -> deploy
+deploy -> container
+container -> localhealth
+localhealth -> publichealth
