@@ -1,0 +1,92 @@
+direction: down
+
+title: {
+  label: "Rich Tutor — Production Architecture"
+  shape: text
+  near: top-center
+}
+
+users: {
+  label: "Users"
+
+  admin: {
+    label: "Administrator"
+    shape: person
+  }
+
+  parent: {
+    label: "Parent"
+    shape: person
+  }
+
+  student: {
+    label: "Student"
+    shape: person
+  }
+}
+
+internet: {
+  label: "tutor.richmackos.com"
+  shape: cloud
+}
+
+server: {
+  label: "AWS Lightsail"
+
+  nginx: {
+    label: "NGINX\nReverse Proxy"
+    shape: rectangle
+  }
+
+  docker: {
+    label: "Docker"
+
+    gunicorn: {
+      label: "Gunicorn\n:5085"
+    }
+
+    flask: {
+      label: "Rich Tutor\nFlask Application"
+    }
+  }
+
+  storage: {
+    label: "Persistent Storage"
+
+    sqlite: {
+      label: "rich_tutor.db"
+      shape: cylinder
+    }
+  }
+}
+
+github: {
+  label: "GitHub"
+
+  repo: {
+    label: "rich-tutor\nSource Repository"
+  }
+
+  actions: {
+    label: "GitHub Actions\nCI/CD"
+  }
+}
+
+deploy: {
+  label: "richdeploy tutor"
+  shape: hexagon
+}
+
+users.admin -> internet
+users.parent -> internet
+users.student -> internet
+
+internet -> server.nginx: "HTTPS / TLS"
+server.nginx -> server.docker.gunicorn: "127.0.0.1:5085"
+server.docker.gunicorn -> server.docker.flask
+server.docker.flask -> server.storage.sqlite: "SQLite"
+
+github.repo -> github.actions: "git push"
+github.actions -> deploy: "SSH"
+deploy -> server.docker: "build + recreate"
+github.actions -> internet: "public health check"

@@ -1,0 +1,40 @@
+direction: right
+
+users: {
+  label: "users"
+  shape: sql_table
+
+  id: "id"
+  username: "username"
+  password_hash: "password_hash"
+  role: "admin | parent | student"
+  active: "active"
+  must_change: "must_change_password"
+}
+
+links: {
+  label: "parent_students"
+  shape: sql_table
+
+  parent_id: "parent_id"
+  student_id: "student_id"
+}
+
+parent: {
+  label: "Parent Portal"
+}
+
+student: {
+  label: "Student"
+}
+
+reports: {
+  label: "Progress / Grades /\nTime Tracking"
+}
+
+users -> links: "parent ID"
+links -> student
+users -> parent
+parent -> links: "linked students"
+student -> reports
+parent -> reports: "view"

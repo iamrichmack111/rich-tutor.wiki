@@ -1,0 +1,49 @@
+direction: right
+
+admin: {
+  label: "Admin"
+  shape: person
+}
+
+create: {
+  label: "Create Account"
+}
+
+temp: {
+  label: "Temporary\nPassword"
+}
+
+login: {
+  label: "First Login"
+}
+
+check: {
+  label: "must_change_password = 1"
+  shape: diamond
+}
+
+change: {
+  label: "Change Password"
+}
+
+hash: {
+  label: "Werkzeug\nPassword Hash"
+}
+
+access: {
+  label: "Role-Based Access"
+}
+
+portal: {
+  label: "Student / Parent\nPortal"
+}
+
+admin -> create
+create -> temp
+temp -> login
+login -> check
+check -> change: "Yes"
+change -> hash
+hash -> access
+check -> access: "No"
+access -> portal
